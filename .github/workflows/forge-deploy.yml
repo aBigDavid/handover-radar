@@ -55,7 +55,7 @@ jobs:
       - name: Lint
         run: forge lint --non-interactive
       - name: Deploy
-        run: forge deploy --non-interactive
+        run: forge deploy --environment production --non-interactive
       - name: Install / upgrade on developer site
         run: |
           forge install --site "$FORGE_SITE" --product Jira --confirm-scopes --environment development --non-interactive || forge install --upgrade --site "$FORGE_SITE" --product Jira --confirm-scopes --environment development --non-interactive
