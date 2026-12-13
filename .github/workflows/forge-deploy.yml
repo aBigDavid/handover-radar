@@ -31,6 +31,8 @@ jobs:
           npm install -g @forge/cli@16
       - name: Test
         run: npm test
+      - name: Forge settings
+          run: forge settings set usage-analytics false
       - name: Lint
         run: forge lint --non-interactive
       - name: Register app (first run only)
