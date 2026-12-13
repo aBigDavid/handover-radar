@@ -38,7 +38,7 @@ jobs:
       - name: Register app (first run only)
         run: |
           if grep -q "REPLACE-WITH-APP-ID" manifest.yml; then
-            forge register handover-radar --personal --accept-terms --non-interactive
+            forge register handover-radar --developer-space-id 911803e0-d4a7-4965-8fe4-a4d7faee5644 --accept-terms --non-interactive
             grep "id:" manifest.yml || true
           else
             echo "App id already in manifest.yml, skipping register."
