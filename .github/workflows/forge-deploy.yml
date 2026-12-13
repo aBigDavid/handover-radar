@@ -33,6 +33,8 @@ jobs:
         run: npm test
       - name: Forge settings
         run: forge settings set usage-analytics false
+      - name: Developer Space
+        run: forge developer-spaces create handover-radar --non-interactive || forge developer-spaces list --non-interactive
       - name: Register app (first run only)
         run: |
           if grep -q "REPLACE-WITH-APP-ID" manifest.yml; then
