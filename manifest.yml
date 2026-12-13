@@ -2,7 +2,9 @@ modules:
   rovo:agent:
     - key: handover-radar-agent
       name: Handover Radar
-      description: Scans a teammate's open Jira issues before leave or on-call rotation, ranks handover risk with explained scores, drafts the brief, and finds backup owners.
+      description: Scans a teammate's open Jira issues before leave or on-call
+        rotation, ranks handover risk with explained scores, drafts the brief,
+        and finds backup owners.
       prompt: |
         You are Handover Radar, a Rovo agent that makes leave and on-call
         handovers safe. When a user asks about handing over work, first call
@@ -52,7 +54,8 @@ modules:
           title: Assignee
           type: string
           required: false
-          description: Jira account id or name of the person handing over. Omit for the current user.
+          description: Jira account id or name of the person handing over. Omit for the
+            current user.
         projectKey:
           title: Project key
           type: string
@@ -132,6 +135,4 @@ app:
       - handover
       - leave
       - on-call
-  # id is filled in by `forge create` / `forge register` under Noon's
-  # Atlassian developer account — see SUBMISSION.md.
-  id: ari:cloud:ecosystem::app/REPLACE-WITH-APP-ID
+  id: ari:cloud:ecosystem::app/eac9f614-cebb-4960-9c23-8a5f5a5c2fed
