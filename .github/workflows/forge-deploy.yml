@@ -1,0 +1,59 @@
+name: Forge deploy
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: forge-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
+      FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+      FORGE_SITE: 2012wsq.atlassian.net
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Check secrets are present
+        run: |
+          if [ -z "$FORGE_EMAIL" ] || [ -z "$FORGE_API_TOKEN" ]; then
+            echo "::error::FORGE_EMAIL / FORGE_API_TOKEN secrets are not set"
+            exit 1
+          fi
+      - name: Install dependencies and Forge CLI
+        run: |
+          npm ci || npm install
+          npm install -g @forge/cli@16
+      - name: Test
+        run: npm test
+      - name: Lint
+        run: forge lint --non-interactive
+      - name: Register app (first run only)
+        run: |
+          if grep -q "REPLACE-WITH-APP-ID" manifest.yml; then
+            forge register handover-radar --personal --accept-terms --non-interactive
+            grep "id:" manifest.yml || true
+          else
+            echo "App id already in manifest.yml, skipping register."
+          fi
+      - name: Commit app id back to repo
+        run: |
+          if ! git diff --quiet manifest.yml; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add manifest.yml
+            git commit -m "chore: record Forge app id from register"
+            git push
+          fi
+      - name: Deploy
+        run: forge deploy --non-interactive
+      - name: Install / upgrade on developer site
+        run: |
+          forge install --site "$FORGE_SITE" --product Jira --confirm-scopes --non-interactive || forge install --upgrade --site "$FORGE_SITE" --product Jira --confirm-scopes --non-interactive
+      - name: Show installations
+        run: forge install list --non-interactive || true
