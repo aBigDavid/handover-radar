@@ -58,6 +58,6 @@ jobs:
         run: forge deploy --non-interactive
       - name: Install / upgrade on developer site
         run: |
-          forge install --site "$FORGE_SITE" --product Jira --confirm-scopes --non-interactive || forge install --upgrade --site "$FORGE_SITE" --product Jira --confirm-scopes --non-interactive
+          forge install --site "$FORGE_SITE" --product Jira --confirm-scopes --environment development --non-interactive || forge install --upgrade --site "$FORGE_SITE" --product Jira --confirm-scopes --environment development --non-interactive
       - name: Show installations
         run: forge install list --non-interactive || true
