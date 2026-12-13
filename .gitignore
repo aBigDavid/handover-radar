@@ -1,0 +1,5 @@
+node_modules/
+tools/
+video-work/
+*.mp4
+.forge/
