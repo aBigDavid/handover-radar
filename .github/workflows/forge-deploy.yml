@@ -33,8 +33,6 @@ jobs:
         run: npm test
       - name: Forge settings
         run: forge settings set usage-analytics false
-      - name: Lint
-        run: forge lint --non-interactive
       - name: Register app (first run only)
         run: |
           if grep -q "REPLACE-WITH-APP-ID" manifest.yml; then
@@ -52,6 +50,8 @@ jobs:
             git commit -m "chore: record Forge app id from register"
             git push
           fi
+      - name: Lint
+        run: forge lint --non-interactive
       - name: Deploy
         run: forge deploy --non-interactive
       - name: Install / upgrade on developer site
