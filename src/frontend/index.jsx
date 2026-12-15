@@ -71,7 +71,7 @@ const App = () => {
             <Inline space="space.100" alignBlock="center">
               <Lozenge appearance={BAND_APPEARANCE[s.band]}>{`${s.band} ${s.score}`}</Lozenge>
               <Text>
-                <strong>{`${s.key} — ${s.summary}`}</strong>
+                {`${s.key} — ${s.summary}`}
               </Text>
             </Inline>
             <Text>
