@@ -1,4 +1,10 @@
 modules:
+  jira:globalPage:
+    - key: handover-radar-page
+      resource: main
+      resolver:
+        function: resolver
+      title: Handover Radar
   rovo:agent:
     - key: handover-radar-agent
       name: Handover Radar
@@ -119,6 +125,11 @@ modules:
       handler: index.draftHandoverBrief
     - key: backupFn
       handler: index.findBackupOwners
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
 permissions:
   scopes:
     - read:jira-work
