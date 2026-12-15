@@ -1,7 +1,8 @@
 // Forge function handlers. Each backs one action module; the same actions
 // are exposed to the Rovo agent AND as MCP tools (rovo:mcp).
 import api, { route } from '@forge/api';
-import Resolver from '@forge/resolver';
+import ResolverModule from '@forge/resolver';
+const Resolver = ResolverModule.default ?? ResolverModule;
 import { scanHandover, draftBrief, findBackups } from './engine.js';
 
 const FIELDS = ['summary', 'status', 'priority', 'assignee', 'duedate', 'updated',
