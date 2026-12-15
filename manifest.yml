@@ -2,6 +2,7 @@ modules:
   jira:globalPage:
     - key: handover-radar-page
       resource: main
+      render: native
       resolver:
         function: resolver
       title: Handover Radar
