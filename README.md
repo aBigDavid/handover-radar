@@ -69,3 +69,17 @@ forge install               # pick your Jira site
 - `test/` — engine tests (`node --test`)
 
 MIT licensed.
+
+## Judges: 2-minute test
+
+1. Install: https://developer.atlassian.com/console/install/eac9f614-cebb-4960-9c23-8a5f5a5c2fed?signature=AYABew0y6e3eLxL7h2vJ2a6oNkq2d0M
+   (read-only scopes; no data stored, tickets never modified)
+2. In Jira, open **Apps → Handover Radar** (global page) — the scan runs
+   immediately on your open tickets: overall risk, per-ticket score with
+   reasons, backup suggestion, and the Markdown handover brief below.
+3. Or ask the Rovo agent: *"I'm on leave next week, what will blow up?"*
+4. Demo video (real Jira footage, 1:26): https://youtu.be/igd4WOCxE8g
+
+No tickets assigned to you? Create 2–3 open issues assigned to yourself
+(one Highest priority due this week, one blocked) and rescan — scores and
+reasons update deterministically.
